@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="es-AR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Araos Café & Sushi | Sushi en Loyola 300, Villa Crespo</title>
+<meta name="description" content="Sushi fresco, combinados, hot rolls y café de especialidad en Loyola 300, CABA. Armá tu pedido por WhatsApp.">
+<link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@600;800&family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#121a24;--card:#1b2531;--line:#2e3b4a;--txt:#f4efe6;--mut:#a9b4c0;--amb:#e9ae5b;--cor:#e9745f}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--txt);font:16px/1.55 "Zen Kaku Gothic New",system-ui,sans-serif;padding-bottom:90px}
+h1,h2,h3{font-family:"Shippori Mincho",Georgia,serif;line-height:1.2}
+h2{font-size:1.9rem;margin-bottom:18px}
+.w{max-width:1100px;margin:auto;padding:0 18px}
+header{position:sticky;top:0;background:var(--bg);border-bottom:1px solid var(--line);z-index:5;padding-top:env(safe-area-inset-top)}
+header .w{display:flex;justify-content:space-between;align-items:center;height:60px}
+header b{font:800 1.2rem "Shippori Mincho",serif}
+a{color:var(--amb)}
+.btn{display:inline-block;background:var(--amb);color:#17120a;border:0;border-radius:40px;padding:11px 22px;font:700 1rem inherit;font-family:inherit;text-decoration:none;cursor:pointer}
+.ghost{background:none;color:var(--txt);border:1px solid var(--line)}
+:focus-visible{outline:2px solid var(--cor);outline-offset:3px}
+.hero{display:grid;gap:30px;align-items:center;padding-top:44px;padding-bottom:44px}
+.hero h1{font-size:clamp(2.4rem,8vw,4.2rem)}
+.hero p{color:var(--mut);margin:16px 0 24px;max-width:46ch}
+.acts{display:flex;flex-wrap:wrap;gap:10px}
+.disc{width:min(100%,380px);aspect-ratio:1;border-radius:50%;margin:auto;border:10px solid var(--card);box-shadow:0 0 0 1px var(--amb);overflow:hidden}
+.ph{background:var(--line);display:grid;place-items:center;color:var(--mut);text-align:center;font-size:.9rem}
+.ph img{width:100%;height:100%;object-fit:cover}
+#q{width:100%;background:var(--card);border:1px solid var(--line);border-radius:12px;color:var(--txt);padding:13px 16px;font:inherit}
+.chips{display:flex;gap:8px;overflow-x:auto;padding:14px 2px}
+.chips button{white-space:nowrap;padding:8px 16px;font-size:.9rem}
+.chips .on{background:var(--cor);border-color:var(--cor);color:#1d0d09}
+.grid{display:grid;gap:16px;grid-template-columns:repeat(auto-fill,minmax(260px,1fr))}
+.item{background:var(--card);border-radius:16px;overflow:hidden;display:flex;flex-direction:column}
+.item .ph{aspect-ratio:4/3}
+.body{padding:16px;display:flex;flex-direction:column;gap:8px;flex:1}
+.body p{color:var(--mut);font-size:.93rem;flex:1}
+.row{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.price{font-size:1.25rem;font-weight:700;color:var(--amb)}
+s{color:var(--mut);font-size:.9rem;margin-left:8px}
+.qty{display:flex;align-items:center;gap:10px}
+.qty button{width:38px;height:38px;border-radius:50%;border:1px solid var(--amb);background:none;color:var(--amb);font-size:1.3rem;cursor:pointer}
+section{padding-top:36px;padding-bottom:20px;scroll-margin-top:70px}
+.info{background:var(--card);border-radius:16px;padding:24px;display:grid;gap:10px}
+footer{border-top:1px solid var(--line);margin-top:30px;padding:24px 18px;text-align:center;color:var(--mut);font-size:.9rem}
+#cart{position:fixed;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom));max-width:560px;margin:auto;justify-content:space-between;z-index:6;box-shadow:0 8px 30px #0008}
+#cart:not([hidden]){display:flex}
+@media(min-width:800px){.hero{grid-template-columns:1.2fr 1fr}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<header><div class="w"><b>Araos Sushi</b><a class="btn" data-wa>WhatsApp</a></div></header>
+<main>
+<div class="w hero">
+  <div>
+    <h1>Sushi fresco y café de especialidad en Loyola 300</h1>
+    <p>Combinados, hot rolls y rolls especiales en Villa Crespo. Elegí tus piezas y mandanos el pedido por WhatsApp.</p>
+    <div class="acts"><a class="btn" href="#carta">Ver la carta</a><a class="btn ghost" data-wa>Consultar por WhatsApp</a></div>
+  </div>
+  <div class="disc ph"><img src="https://i.postimg.cc/sxX3W26c/Screenshot-20261215-221523-Whats-App.jpg" alt="Combinado Premium de Araos Sushi" onerror="this.replaceWith('Araos Sushi')"></div>
+</div>
+<section id="carta" class="w">
+  <h2>La carta</h2>
+  <input id="q" type="search" placeholder="Buscar por nombre o ingrediente" aria-label="Buscar en la carta">
+  <div class="chips" id="chips"></div>
+  <div class="grid" id="grid"></div>
+</section>
+<section class="w">
+  <h2>Dónde estamos</h2>
+  <div class="info">
+    <p id="dir"></p>
+    <p>Teléfono: <a id="tel"></a></p>
+    <p id="hor"></p>
+    <div class="acts"><a class="btn" data-wa>Escribir por WhatsApp</a><a class="btn ghost" id="map" target="_blank" rel="noopener">Cómo llegar</a></div>
+  </div>
+</section>
+</main>
+<footer>Araos Café & Sushi, Loyola 300, Villa Crespo, CABA</footer>
+<a id="cart" class="btn" target="_blank" rel="noopener" hidden></a>
+<script>
+const CONFIG={
+  nombre:"Araos Sushi",
+  direccion:"Loyola 300, C1414CTU, Villa Crespo, CABA",
+  telefono:"011 3441-0000",
+  whatsapp:"5491134410000",
+  horarios:"Consultar horarios de atención por WhatsApp", // editar acá
+  // [nombre, categoría, precio, precio anterior, descripción, imagen]
+  productos:[
+    ["Yasai Rolls","Especiales & Rolls",17500,0,"Roll vegetariano con queso Philadelphia y vegetales salteados.","gJ4YrhDg/Screenshot-20261215-221445"],
+    ["Green Champrolls","Especiales & Rolls",17500,0,"Roll vegetariano con Philadelphia y palta.","4ydXc3Lb/Screenshot-20261215-221506"],
+    ["Combinados Premium x30","Combinados",59000,62000,"30 piezas surtidas premium.","sxX3W26c/Screenshot-20261215-221523"],
+    ["Combinados Hot Rolls x30","Combinados",62000,66000,"30 piezas de combinados hot surtidos.","qqRpK7bG/Screenshot-20261215-221542"],
+    ["Combinados Hot Rolls x15","Combinados",33000,0,"5 hot salmón, 5 hotmaki y 5 hot lango.","Bb6JFvYB/Screenshot-20261215-221550"],
+    ["Hotmakirolls","Hot Rolls",22000,0,"Maki de kanikama rebozado y queso crema.","6qmtfNFK/Screenshot-20261215-221603"],
+    ["Hot Lango Rolls","Hot Rolls",22000,0,"Rolls de langostinos rebozados y queso crema.","zvBqhft0/Screenshot-20261215-221611"],
+    ["Hot Salmón Rolls","Hot Rolls",22000,0,"Rolls de salmón rebozados y queso crema.","Y09tFSny/Screenshot-20261215-221617"],
+    ["Combinados Premium x15","Combinados",31000,0,"5 Ritual, 5 Tentación y 5 Crispy.","Gt2bDp75/Screenshot-20261215-221626"],
+    ["Combinados Clásicos x30","Combinados",47000,0,"30 piezas surtidas clásicas.","XqJn5vHh/Screenshot-20261215-221636"],
+    ["Combinados Clásicos x15","Combinados",27000,0,"5 Ebi, 5 California y 5 New York Phila.","Y09tFSnJ/Screenshot-20261215-221649"],
+    ["Tartar Rolls","Especiales & Rolls",21000,0,"Philadelphia y palta coronado con tartar de salmón.","yxd7RNp4/Screenshot-20261215-221657"],
+    ["Crispy Rolls","Especiales & Rolls",21000,0,"Langostinos rebozados y Philadelphia envuelto en crispy.","gjJGh0tW/Screenshot-20261215-221704"],
+    ["Ritual Tropical Rolls","Especiales & Rolls",21000,0,"Salmón y Philadelphia cubierto de mango.","C51w8KrF/Screenshot-20261215-221711"],
+    ["Tentación Rolls","Especiales & Rolls",21000,0,"Langostinos, Philadelphia y palta cubierto de mango/sésamo.","8c5TvCXk/Screenshot-20261215-221727"],
+    ["Ebi Rolls","Especiales & Rolls",18000,0,"Langostinos, Philadelphia y palta.","hv5c1qNB/Screenshot-20261215-221734"],
+    ["NewYorkPhila Rolls","Especiales & Rolls",18000,0,"Salmón, Philadelphia y palta.","MHTzBG3p/Screenshot-20261215-221741"]
+  ]
+};
+const $=s=>document.querySelector(s),money=n=>"$"+n.toLocaleString("es-AR");
+const norm=s=>s.normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase();
+const wa=t=>`https://wa.me/${CONFIG.whatsapp}?text=${encodeURIComponent(t)}`;
+const cant={};let cat="Todos";
+document.querySelectorAll("[data-wa]").forEach(a=>{a.href=wa("Hola Araos Sushi, quiero hacer una consulta.");a.target="_blank";a.rel="noopener"});
+$("#dir").textContent=CONFIG.direccion;$("#hor").textContent=CONFIG.horarios;
+$("#tel").textContent=CONFIG.telefono;$("#tel").href="tel:+"+CONFIG.whatsapp.replace("549","54");
+$("#map").href="https://www.google.com/maps/search/?api=1&query="+encodeURIComponent(CONFIG.direccion);
+$("#chips").innerHTML=["Todos","Combinados","Hot Rolls","Especiales & Rolls"].map(c=>`<button class="btn ghost" data-c="${c}">${c}</button>`).join("");
+function render(){
+  document.querySelectorAll("[data-c]").forEach(b=>{const on=b.dataset.c===cat;b.classList.toggle("on",on);b.setAttribute("aria-pressed",on)});
+  const q=norm($("#q").value.trim());
+  $("#grid").innerHTML=CONFIG.productos.map((p,i)=>{
+    const [n,c,pr,old,d,img]=p;
+    if((cat!=="Todos"&&c!==cat)||!norm(n+" "+d).includes(q))return"";
+    const foto=img?`<img src="https://i.postimg.cc/${img}-Whats-App.jpg" alt="${n}" loading="lazy" onerror="this.replaceWith('Foto no disponible')">`:"Foto a confirmar";
+    return `<article class="item"><div class="ph">${foto}</div><div class="body"><h3>${n}</h3><p>${d}</p><div class="row"><div><span class="price">${money(pr)}</span>${old?`<s>${money(old)}</s>`:""}</div><div class="qty"><button data-i="${i}" data-d="-1" aria-label="Quitar ${n}">−</button><b>${cant[i]||0}</b><button data-i="${i}" data-d="1" aria-label="Sumar ${n}">+</button></div></div></div></article>`;
+  }).join("")||"<p>No encontramos resultados. Probá con otro ingrediente o elegí “Todos”.</p>";
+}
+function carrito(){
+  let total=0,u=0,lineas=[];
+  CONFIG.productos.forEach((p,i)=>{const k=cant[i];if(k){u+=k;total+=k*p[2];lineas.push(`• ${k} x ${p[0]}: ${money(k*p[2])}`)}});
+  const c=$("#cart");c.hidden=!u;
+  c.innerHTML=`<span>Pedir por WhatsApp (${u})</span><span>${money(total)}</span>`;
+  c.href=wa(`Hola ${CONFIG.nombre}, quiero hacer este pedido:\n\n${lineas.join("\n")}\n\nTotal estimado: ${money(total)}\n\nNombre:\nRetiro o envío (dirección):`);
+}
+$("#chips").onclick=e=>{if(e.target.dataset.c){cat=e.target.dataset.c;render()}};
+$("#q").oninput=render;
+$("#grid").onclick=e=>{const {i,d}=e.target.dataset;if(!d)return;cant[i]=Math.max(0,(cant[i]||0)+ +d);render();carrito();const b=$(`[data-i="${i}"][data-d="${d}"]`);b&&b.focus()};
+render();
+</script>
+</body>
+</html>
